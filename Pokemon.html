@@ -39,6 +39,7 @@
       document.querySelector('#aufloesung').addEventListener('click', () => {
         ausgabe.textContent = 'Das letzte Pokemon heißt Bisaflor.';
         bisaflor.textContent = 'Bisaflor';
+        eingabe.value = ''
       });
 
       document.querySelector('#fertig').addEventListener('click', () => {
@@ -48,10 +49,12 @@
         } else {
           rueckmeldung.textContent = 'Noch nicht ganz — versuch es nochmal.';
         }
+        eingabe.value = ''
       });
       document.querySelector('#zurück').addEventListener('click', () => {
         bisaflor.textContent = '?';
         rueckmeldung.textContent = '';
+        eingabe.value = ''
       });
     </script>
     <a href='https://pokemon.com/de'>Pokemon-Website(Deutsch)</a><br>
