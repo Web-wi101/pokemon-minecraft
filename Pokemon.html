@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang='at'>
+  <head>
+    <meta Charset='UTF-8'>
+    <title>Pokemons</title>
+    <link rel='icon' href='pokeball.png' type='image/png'>
+    <style>
+      body {
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      }
+    </style>
+  </head>
+  <body>
+    <h3>Pokemon-Quiz</h3>
+    <h4>Bisaflor-Entwicklung:</h4>
+    <img src='Bisasam.jpg' alt='Bisasam'>
+    <img src='Bisaknosp.jpg' alt='Bisaknosp'><br>
+    <img src='Bisaflor.jpg' alt='Bisaflor'>
+    <h3>Pokemon-Namen:</h3>
+    1. Bisasam<br>
+    2. Bisaknosp<br>
+    3. 
+    <span id='bisaflor'>?</span><br>
+    <label for='bisaflore'>Wie heißt die letzte Entwicklungsstufe?</label>
+    <input id='bisaflore' type='text' placeholder='Pokemon'><br>
+    <button id='tipp' type='button'>Tipp</button>
+    <button id='aufloesung' type='button'>Auflösung</button>
+    <button id='fertig' type='button'>Fertig</button>
+    <button id='zurück' type='button'>Zurücksetzten</button>
+    <p id='ausgabe'></p>
+    <script>
+      const eingabe = document.querySelector('#bisaflore');
+      const rueckmeldung = document.querySelector('#ausgabe');
+
+      document.querySelector('#tipp').addEventListener('click', () => {
+        ausgabe.textContent = 'Der Name beginnt mit Bisa...';
+      });
+
+      document.querySelector('#aufloesung').addEventListener('click', () => {
+        ausgabe.textContent = 'Das letzte Pokemon heißt Bisaflor.';
+        bisaflor.textContent = 'Bisaflor';
+      });
+
+      document.querySelector('#fertig').addEventListener('click', () => {
+        if (bisaflore.value.trim().toLowerCase() === 'bisaflor') {
+          ausgabe.textContent = 'Richtig!';
+          bisaflor.textContent = 'Bisaflor';
+        } else {
+          rueckmeldung.textContent = 'Noch nicht ganz — versuch es nochmal.';
+        }
+      });
+      document.querySelector('#zurück').addEventListener('click', () => {
+        bisaflor.textContent = '?';
+        rueckmeldung.textContent = '';
+      });
+    </script>
+    <a href='https://pokemon.com/de'>Pokemon-Website(Deutsch)</a><br>
+    <a href='https://pokemon.com'>Pokemon-Website(Original)</a><br>
+    <a href='https://pokewiki.de'>Pokewiki</a>
+    <a>
+
+  </body>
+</html>

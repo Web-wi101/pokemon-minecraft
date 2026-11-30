@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang='at'>
+  <head>
+    <meta charset="UTF-8">
+    <title>Minecraft-Seeds</title>
+    <link rel='icon' href='minecraft.jpg' type='image/jpg'>
+    <style>
+      body {
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      }
+    </style>
+  </head>
+  <body>
+    <button id='zufall' type='button'>Random-Seed</button>
+    Seed: 
+    <span id='zahl'>?</span>
+
+    <script>
+      const ausgabe = document.querySelector('#zahl');
+
+      document.querySelector('#zufall').addEventListener('click', () => {
+        const min = 1000000000000000000n;
+        const max = 9999999999999999999n;
+        const bereich = max - min + 1n;
+        const grenze = (1n << 64n) - ((1n << 64n) % bereich);
+
+        let zufall;
+        do {
+          zufall = crypto.getRandomValues(new BigUint64Array(1))[0];
+        } while (zufall >= grenze);
+
+        ausgabe.textContent = (min + zufall % bereich).toString();
+      });
+</script>
+
+    <br>
+    <br>
+    <br>
+    Seed: 302304127329527063<br>
+    Verwendung: Anfängerfreundliches Überlebensgebiet mit vier Dörfern und frühen Ressourcen<br>
+    <br>
+    Seed: 5228792556140118947<br>
+    Verwendung: Diese Welt hat ein riesiges Dorf rund um ein Woodland Mansion<br>
+    <br>
+    Seed: 6969000000015129972<br>
+    Verwendung: Verfügt über zwei riesige Dörfer, die Spielern beim Speedrun der Welt helfen können<br>
+    <br>
+    Seed: -8127986865150663286<br>
+    Verwendung: Es ist eine ausgewogene Überlebenswelt mit Dörfern, Schiffswracks und zahlreichen Beutestrukturen.<br>
+    <br>
+    Seed: 6246468738900744<br>
+    Verwendung: Entspannte Überlebenswelt für den Basisbau in einem Seetal
+    <br>
+    <br>
+    <a href='https://www.seeds.gg/'>Kopier den Seed und klick hier drauf (Füge ihn dort dann ein)</a>
+    <br>
+    <br>
+    <br>
+    <a href='https://beebom.com/best-minecraft-seeds/'>Website von den Seeds</a>
+  </body>
+</html>

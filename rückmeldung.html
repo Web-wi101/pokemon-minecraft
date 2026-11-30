@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang='at'>
+  <head>
+    <meta Charset='UTF-8'>
+    <style>
+      body {
+        background-color: yellow;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      }
+    </style>
+    <title>Feedback</title>
+    <link rel='icon' href='brief.png' type='image/png'>
+  </head>
+  <body>
+    <label for='nachricht'>Deine Rückmeldung:
+    <input id='nachricht' type='text' placeholder='(z.B"Super")'>
+    
+    <button id='absenden' type='button'>Absenden</button><br>
+    <br>
+    Feedbacks:
+    <ul id='feedbackListe'></ul>
+    <script>
+      const eingabe = document.querySelector('#nachricht');
+      const liste = document.querySelector('#feedbackListe');
+      const absenden = document.querySelector('#absenden');
+
+      let feedbacks = JSON.parse(localStorage.getItem('feedbackListe') || '[]');
+
+      function zeigeFeedbacks() {
+        liste.replaceChildren();
+
+        for (const feedback of feedbacks) {
+          const eintrag = document.createElement('li');
+          eintrag.textContent = feedback;
+          liste.append(eintrag);
+        }
+      }
+
+      absenden.addEventListener('click', () => {
+        const text = eingabe.value.trim();
+
+        if (text !== '') {
+          feedbacks.push(text);
+          localStorage.setItem('feedbackListe', JSON.stringify(feedbacks));
+          eingabe.value = '';
+          zeigeFeedbacks();
+        }
+      });
+
+      zeigeFeedbacks();
+</script>
+
+  </body>
+</html>
