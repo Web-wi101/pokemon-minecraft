@@ -58,5 +58,13 @@
     <br>
     <br>
     <a href='https://beebom.com/best-minecraft-seeds/'>Website von den Seeds</a>
+    <script>
+      document.querySelectorAll('.kopier-seed').forEach((button) => {
+        button.addEventListener('click', async () => {
+        await navigator.clipboard.writeText(button.dataset.seed);
+        button.textContent = 'Kopiert!';
+        });
+      });
+    </script>
   </body>
 </html>
