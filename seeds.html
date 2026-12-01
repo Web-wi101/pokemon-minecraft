@@ -83,6 +83,9 @@
           }
 
           button.textContent = 'Kopiert!';
+          setTimeout(() => {
+            button.textContent = 'Kopieren';
+          }, 1500);
         } catch (error) {
           button.textContent = 'Kopieren fehlgeschlagen';
           console.error(error);
