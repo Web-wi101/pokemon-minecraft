@@ -60,11 +60,35 @@
     <a href='https://beebom.com/best-minecraft-seeds/'>Website von den Seeds</a>
     <script>
       document.querySelectorAll('.kopier-seed').forEach((button) => {
-        button.addEventListener('click', async () => {
-        await navigator.clipboard.writeText(button.dataset.seed);
-        button.textContent = 'Kopiert!';
-        });
+      button.addEventListener('click', async () => {
+        const seed = button.dataset.seed;
+  
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(seed);
+          } else {
+            const feld = document.createElement('textarea');
+            feld.value = seed;
+            feld.style.position = 'fixed';
+            feld.style.opacity = '0';
+            document.body.append(feld);
+            feld.select();
+
+            const kopiert = document.execCommand('copy');
+            feld.remove();
+
+            if (!kopiert) {
+              throw new Error('Kopieren fehlgeschlagen');
+            }
+          }
+
+          button.textContent = 'Kopiert!';
+        } catch (error) {
+          button.textContent = 'Kopieren fehlgeschlagen';
+          console.error(error);
+        }
       });
-    </script>
+    });
+  </script>
   </body>
 </html>
